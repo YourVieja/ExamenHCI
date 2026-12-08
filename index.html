@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conecta Parques — Comunidad, Rutas y Espacios al Aire Libre</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- =====================================================================
+       HEADER Y NAVEGACIÓN PRINCIPAL (Consistencia y Estándares / Selector de Perfil)
+       ===================================================================== -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🌿</span>
+        <div>
+          <h1>Conecta Parques</h1>
+          <p class="brand-subtitle">Espacios públicos, ciclovías y comunidad</p>
+        </div>
+      </div>
+
+      <!-- Selector de perfil / navegación entre las 3 vistas (Diseño Inclusivo: Dar opciones) -->
+      <nav aria-label="Selector de segmento de usuario" class="profile-nav">
+        <span class="nav-label">Perfil activo:</span>
+        <div class="segment-tabs" role="tablist">
+          <button 
+            role="tab" 
+            id="tab-adulto" 
+            aria-selected="true" 
+            aria-controls="panel-adulto" 
+            class="tab-btn active" 
+            data-target="panel-adulto">
+            👤 Adulto (30-50)
+          </button>
+          <button 
+            role="tab" 
+            id="tab-joven" 
+            aria-selected="false" 
+            aria-controls="panel-joven" 
+            class="tab-btn" 
+            data-target="panel-joven">
+            🏃 Joven (20-30)
+          </button>
+          <button 
+            role="tab" 
+            id="tab-adolescente" 
+            aria-selected="false" 
+            aria-controls="panel-adolescente" 
+            class="tab-btn" 
+            data-target="panel-adolescente">
+            🧭 Adolescente (15-20)
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Banner de Notificación Global (Visibilidad del estado del sistema) -->
+  <div id="global-toast" class="toast-banner hidden" role="status" aria-live="polite">
+    <span id="toast-message"></span>
+    <button type="button" class="toast-close" aria-label="Cerrar notificación" onclick="closeToast()">✕</button>
+  </div>
+
+  <!-- =====================================================================
+       CONTENIDO PRINCIPAL: 3 VISTAS POR SEGMENTO
+       ===================================================================== -->
+  <main class="main-container">
+
+    <!-- *******************************************************************
+         SEGMENTO 1: ADULTO EDAD MEDIA (30-50 AÑOS)
+         Enfoque: Tarjetas grandes legibles, tab de reservas visible con alerta,
+         sistema de pasos guiados y Chatbot IA asistido.
+         ******************************************************************* -->
+    <section id="panel-adulto" class="segment-view active" role="tabpanel" aria-labelledby="tab-adulto">
+      
+      <!-- Barra superior de segmento: Notificación visible de reservas + Buscador discreto -->
+      <div class="segment-top-bar">
+        <div class="reservation-status-box" aria-live="polite">
+          <span class="badge-alert" id="adulto-reserva-badge">🔔 1 Reserva Activa</span>
+          <span class="status-text" id="adulto-reserva-texto">Pérgola Familiar - Parque El Olivar (Sábado 10:00 AM)</span>
+        </div>
+        <div class="search-compact">
+          <label for="search-adulto" class="sr-only">Buscar parque o instalación</label>
+          <input type="search" id="search-adulto" placeholder="Filtrar parques..." onkeyup="filterCards('adulto-cards', this.value)">
+        </div>
+      </div>
+
+      <!-- Cabecera de sección y Botón Principal: Sistema de Pasos -->
+      <div class="hero-action-bar">
+        <div>
+          <h2>Gestión Fácil de Espacios Familiares</h2>
+          <p class="helper-text">Consulta disponibilidad clara y realiza tus gestiones municipales sin complicaciones.</p>
+        </div>
+        <button type="button" class="btn-primary btn-large" id="btn-abrir-pasos" onclick="toggleStepper()">
+          📋 Iniciar Guía Paso a Paso
+        </button>
+      </div>
+
+      <!-- ELEMENTO PROTAGONISTA: Sistema de Pasos Explicados (Revelación progresiva) -->
+      <section id="stepper-container" class="card-panel stepper-panel" aria-label="Sistema de pasos para gestión en línea">
+        <div class="panel-header">
+          <h3>Guía de Reserva en Línea (3 Pasos Simples)</h3>
+          <span class="step-indicator" id="step-counter">Paso 1 de 3</span>
+        </div>
+
+        <div class="stepper-progress" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="3">
+          <div class="progress-fill" id="progress-fill" style="width: 33.3%;"></div>
+        </div>
+
+        <div id="step-content" class="step-body">
+          <!-- Contenido dinámico inyectado por script.js -->
+        </div>
+
+        <div class="stepper-controls">
+          <button type="button" class="btn-secondary" id="btn-prev-step" onclick="changeStep(-1)" disabled>← Anterior</button>
+          <button type="button" class="btn-primary" id="btn-next-step" onclick="changeStep(1)">Siguiente Paso →</button>
+        </div>
+      </section>
+
+      <!-- Tarjetas Grandes de Lugares para Reservar/Visitar -->
+      <div class="section-header-inline">
+        <h3>Espacios Recomendados para Reservar o Visitar</h3>
+        <span class="tag-info">Lectura ampliada</span>
+      </div>
+
+      <div id="adulto-cards" class="cards-grid grid-large">
+        <article class="place-card card-readable" data-name="parque el olivar pergola">
+          <div class="card-tag">Zona Familiar • Accesible</div>
+          <h4>Parque El Olivar — Zona Pérgolas</h4>
+          <ul class="readable-list">
+            <li><strong>Capacidad:</strong> Hasta 12 personas</li>
+            <li><strong>Servicios:</strong> Baños cercanos, bancas con sombra, estacionamiento</li>
+            <li><strong>Horario:</strong> 07:00 AM – 07:00 PM</li>
+          </ul>
+          <div class="card-actions">
+            <button type="button" class="btn-primary" onclick="confirmarReservaAdulto('Zona Pérgolas - Parque El Olivar')">Reservar Espacio</button>
+            <button type="button" class="btn-outline" onclick="mostrarRutaModal('Parque El Olivar', 'Acceso principal por Av. Paz Soldán. Estacionamiento puerta 2.')">Cómo llegar</button>
+          </div>
+        </article>
+
+        <article class="place-card card-readable" data-name="parque de la amistad losa deportiva">
+          <div class="card-tag">Recreación • Sombra</div>
+          <h4>Parque de la Amistad — Salón Comunitario</h4>
+          <ul class="readable-list">
+            <li><strong>Capacidad:</strong> Hasta 20 personas</li>
+            <li><strong>Servicios:</strong> Mesas techadas, vigilancia permanente, rampas</li>
+            <li><strong>Horario:</strong> 08:00 AM – 06:00 PM</li>
+          </ul>
+          <div class="card-actions">
+            <button type="button" class="btn-primary" onclick="confirmarReservaAdulto('Salón Comunitario - Parque de la Amistad')">Reservar Espacio</button>
+            <button type="button" class="btn-outline" onclick="mostrarRutaModal('Parque de la Amistad', 'Ingreso por Av. Caminos del Inca cuadra 21. Paradero directo.')">Cómo llegar</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- INTERFAZ EMERGENTE IA (Segmento 1): Chatbot Asistente de Operaciones -->
+      <aside class="ai-assistant-box" aria-label="Asistente Virtual con Inteligencia Artificial">
+        <div class="ai-header">
+          <span class="ai-badge">✨ Generado por IA • Asistente de Trámites</span>
+          <small>Simulación interactiva</small>
+        </div>
+        <div class="chat-window" id="ai-chat-window">
+          <div class="chat-msg bot">
+            <p><strong>Asistente IA:</strong> Hola. Detecté que sueles reservar los sábados por la mañana. ¿Deseas que pre-llene una solicitud para el <strong>Parque El Olivar</strong> este sábado a las 10:00 AM?</p>
+          </div>
+        </div>
+        <!-- Controles obligatorios: Aceptar, Corregir o Rechazar sugerencia IA -->
+        <div class="ai-governance-controls" id="ai-chat-controls">
+          <button type="button" class="btn-primary btn-sm" onclick="handleAIChat('aceptar')">✓ Aceptar sugerencia</button>
+          <button type="button" class="btn-secondary btn-sm" onclick="handleAIChat('corregir')">✎ Corregir horario/lugar</button>
+          <button type="button" class="btn-outline btn-sm" onclick="handleAIChat('rechazar')">✕ Rechazar IA</button>
+        </div>
+        <form class="chat-input-form" onsubmit="sendUserChat(event)">
+          <label for="chat-input" class="sr-only">Escribe tu consulta al asistente</label>
+          <input type="text" id="chat-input" placeholder="Ej. ¿Qué requisitos necesito para reservar?">
+          <button type="submit" class="btn-secondary">Enviar</button>
+        </form>
+      </aside>
+    </section>
+
+
+    <!-- *******************************************************************
+         SEGMENTO 2: ADULTO JOVEN (20-30 AÑOS)
+         Enfoque: Barra de búsqueda protagonista con búsqueda por audio IA,
+         feed/posts de actividades físicas recreativas y al aire libre.
+         ******************************************************************* -->
+    <section id="panel-joven" class="segment-view" role="tabpanel" aria-labelledby="tab-joven" hidden>
+      
+      <!-- ELEMENTO PROTAGONISTA: Barra de Búsqueda Central + IA de Audio -->
+      <div class="hero-search-container">
+        <h2>Explora Actividades Físicas y Rutas al Aire Libre</h2>
+        <p class="helper-text">Encuentra grupos de running, calistenia, yoga o ciclovías activas hoy.</p>
+        
+        <div class="prominent-search-bar">
+          <label for="search-joven" class="sr-only">Buscar actividades físicas o parques</label>
+          <input 
+            type="search" 
+            id="search-joven" 
+            placeholder="Busca 'running nocturno', 'calistenia', 'ciclovía'..." 
+            onkeyup="filterPosts(this.value)">
+          
+          <!-- INTERFAZ EMERGENTE IA (Segmento 2): Botón de Búsqueda con Audio -->
+          <button type="button" class="btn-primary btn-voice-ai" id="btn-voice-search" onclick="triggerVoiceAI()">
+            🎙️ Buscar por Voz (IA)
+          </button>
+        </div>
+
+        <!-- Panel emergente de transcripción IA por audio (Aceptar / Corregir / Rechazar) -->
+        <div id="voice-ai-panel" class="ai-emergent-card hidden" aria-live="polite">
+          <div class="ai-header">
+            <span class="ai-badge">✨ Transcripción por IA de Voz</span>
+            <span class="voice-wave">● Audio procesado</span>
+          </div>
+          <p class="ai-result-text">Interpretación detectada: <strong id="voice-detected-query">"Entrenamiento funcional o running hoy por la tarde"</strong></p>
+          <div class="ai-governance-controls">
+            <button type="button" class="btn-primary btn-sm" onclick="confirmVoiceAI()">✓ Aplicar búsqueda</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="editVoiceAI()">✎ Corregir texto</button>
+            <button type="button" class="btn-outline btn-sm" onclick="rejectVoiceAI()">✕ Rechazar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clasificación múltiple (Arquitectura de Información) -->
+      <div class="filter-pills" role="group" aria-label="Filtrar actividades por categoría">
+        <button type="button" class="pill active" onclick="filterCategory('todos', this)">Todos los posts</button>
+        <button type="button" class="pill" onclick="filterCategory('running', this)">🏃 Running</button>
+        <button type="button" class="pill" onclick="filterCategory('funcional', this)">💪 Funcional / Calistenia</button>
+        <button type="button" class="pill" onclick="filterCategory('ciclismo', this)">🚴 Ciclovía</button>
+      </div>
+
+      <!-- Apartado de Difusión de Actividades Físicas Recreativas (Posts) -->
+      <div id="posts-feed" class="posts-grid">
+        
+        <article class="post-card" data-category="running" data-keywords="running nocturno malecón 5k">
+          <div class="post-meta">
+            <span class="post-author">@ComunidadRunners</span>
+            <span class="post-time">Hoy • 07:00 PM</span>
+          </div>
+          <h3>Trotes Grupales 5K — Malecón Cisneros</h3>
+          <p>Sesión abierta para nivel intermedio. Calentamiento grupal en el Faro y ruta iluminada por toda la ciclovía costera.</p>
+          <div class="post-tags">
+            <span>📍 Parque El Faro</span>
+            <span>⚡ Cupos: 18/25</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn-primary" onclick="unirseActividad('Trotes Grupales 5K')">Unirme al grupo</button>
+            <button type="button" class="btn-outline" onclick="mostrarRutaModal('Parque El Faro - Malecón', 'Ciclovía Av. Pardo directo hacia el malecón. Estacionamiento de bicis disponible.')">Ver ruta</button>
+          </div>
+        </article>
+
+        <article class="post-card" data-category="funcional" data-keywords="calistenia barras funcional parque">
+          <div class="post-meta">
+            <span class="post-author">@StreetWorkoutClub</span>
+            <span class="post-time">Mañana • 08:30 AM</span>
+          </div>
+          <h3>Circuito Funcional y Barras al Aire Libre</h3>
+          <p>Trae tu mat y botella de agua. Trabajaremos fuerza básica y movilidad en la zona de barras del Parque Castilla.</p>
+          <div class="post-tags">
+            <span>📍 Parque Ramón Castilla</span>
+            <span>⚡ Libre acceso</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn-primary" onclick="unirseActividad('Circuito Funcional Castilla')">Unirme al grupo</button>
+            <button type="button" class="btn-outline" onclick="mostrarRutaModal('Parque Ramón Castilla', 'Acceso por Jr. Lloque Yupanqui. Zona de barras sector norte.')">Ver ruta</button>
+          </div>
+        </article>
+
+        <article class="post-card" data-category="ciclismo" data-keywords="ciclovia bicicleteada ruta dominical">
+          <div class="post-meta">
+            <span class="post-author">@BiciVecinos</span>
+            <span class="post-time">Domingo • 09:00 AM</span>
+          </div>
+          <h3>Ruta Ciclista Interdistrital (12 km)</h3>
+          <p>Recorrido seguro conectando 4 parques principales por ciclovía segregada. Ideal para despejar la mente.</p>
+          <div class="post-tags">
+            <span>📍 Inicio: Parque Kennedy</span>
+            <span>⚡ Casco obligatorio</span>
+          </div>
+          <div class="card-actions">
+            <button type="button" class="btn-primary" onclick="unirseActividad('Ruta Ciclista 12 km')">Unirme al grupo</button>
+            <button type="button" class="btn-outline" onclick="mostrarRutaModal('Ciclovía Av. Arequipa', 'Punto de encuentro frente al anfiteatro. Carril exclusivo habilitado.')">Ver ruta</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- *******************************************************************
+         SEGMENTO 3: ADOLESCENTE (15-20 AÑOS)
+         Enfoque: Mapa GPS protagonista con botón "Agrandar Mapa", rutas de
+         cómo llegar, reserva grupal dinámica (Persona 1, 2, 3...) con alerta
+         de restricción de acceso, e interfaz IA para Smartwatch.
+         ******************************************************************* -->
+    <section id="panel-adolescente" class="segment-view" role="tabpanel" aria-labelledby="tab-adolescente" hidden>
+      
+      <div class="hero-action-bar">
+        <div>
+          <h2>Radar de Parques, Rutas y Reservas en Grupo</h2>
+          <p class="helper-text">Ubica canchas, skateparks y ciclovías cerca de tu GPS en tiempo real.</p>
+        </div>
+        <!-- BOTÓN PRINCIPAL: Agrandar Mapa -->
+        <button type="button" class="btn-primary btn-large" id="btn-toggle-map" onclick="toggleMapSize()">
+          🔍 Agrandar Mapa GPS
+        </button>
+      </div>
+
+      <!-- ELEMENTO PROTAGONISTA: Mapa Interactivo con Sistema GPS Simulado -->
+      <div id="gps-map-wrapper" class="map-container" aria-label="Mapa interactivo con ubicación GPS y parques cercanos">
+        <div class="map-hud">
+          <span class="gps-status">📡 GPS Activo: Precisión 5m</span>
+          <span class="map-legend">🟢 Abierto • 🟡 Concurrido • 🔴 Acceso restringido</span>
+        </div>
+
+        <!-- Representación visual clara de mapa urbano con calles, ciclovías y pines -->
+        <div class="map-canvas" id="map-canvas">
+          <!-- Calles y ciclovía simuladas con CSS -->
+          <div class="road road-horizontal"><span>Ciclovía Principal Av. Verde</span></div>
+          <div class="road road-vertical"><span>Av. Los Parques</span></div>
+          <div class="park-zone zone-1">Área Verde Norte</div>
+          <div class="park-zone zone-2">Complejo Deportivo</div>
+
+          <!-- Pin Usuario (GPS) -->
+          <div class="map-pin user-pin" style="top: 52%; left: 48%;" title="Tu ubicación actual">
+            <span class="pulse-ring"></span>
+            <span class="pin-dot">🔵 Tú</span>
+          </div>
+
+          <!-- Pines de Lugares Cercanos -->
+          <button type="button" class="map-pin place-pin" style="top: 25%; left: 30%;" onclick="selectMapPlace('Skatepark Miraflores', 'A 350m • Acceso libre (15+ años)', 'Ciclovía directa por el malecón, 4 min en bici.')">
+            🛹 Skatepark (350m)
+          </button>
+
+          <button type="button" class="map-pin place-pin" style="top: 32%; left: 72%;" onclick="selectMapPlace('Cancha Multiusos Norte', 'A 600m • Requiere reserva grupal', 'Av. Los Parques cruce con Calle 4. Paradero Bus B.')">
+            🏀 Cancha Basket (600m)
+          </button>
+
+          <button type="button" class="map-pin place-pin pin-warning" style="top: 74%; left: 68%;" onclick="selectMapPlace('Zona Muro de Escalada', 'A 850m • Mayores de 18 años o con tutor', 'Ingreso puerta sur del Complejo Deportivo.')">
+            🧗 Muro Escalada (850m)
+          </button>
+        </div>
+
+        <!-- Panel inferior del mapa con detalle del punto seleccionado -->
+        <div class="map-info-footer" id="map-selected-info">
+          <div>
+            <strong id="map-place-title">Skatepark Miraflores (350m de tu ubicación)</strong>
+            <p id="map-place-desc">Acceso libre • Ciclovía directa por el malecón, 4 min en bici.</p>
+          </div>
+          <button type="button" class="btn-secondary btn-sm" onclick="mostrarRutaModal(document.getElementById('map-place-title').innerText, document.getElementById('map-place-desc').innerText)">
+            🧭 Cómo llegar
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid inferior: Reserva en Grupo + Interfaz Emergente IA Smartwatch -->
+      <div class="adolescente-bottom-grid">
+        
+        <!-- Reserva en Grupo Dinámica (Persona 1, Persona 2...) + Alerta de acceso -->
+        <section class="card-panel" aria-label="Formulario de reserva grupal">
+          <h3>Reserva en Grupo (Canchas / Espacios)</h3>
+          <p class="helper-text">Agrega a tus amigos. El sistema valida automáticamente si todos cumplen los requisitos de ingreso.</p>
+
+          <!-- Anuncio de problema de ingreso (se activa dinámicamente si hay restricción) -->
+          <div id="group-access-alert" class="alert-warning hidden" role="alert">
+            <strong>⚠️ Aviso de acceso al recinto:</strong> Uno de los integrantes es menor de 16 años. Para ingresar al <em>Muro de Escalada</em> o turno nocturno deberá presentar autorización simple en puerta.
+          </div>
+
+          <form id="group-booking-form" onsubmit="submitGroupBooking(event)">
+            <div class="form-group">
+              <label for="group-place-select">Espacio a reservar:</label>
+              <select id="group-place-select" onchange="validateGroupAccess()">
+                <option value="Cancha Basket">Cancha Multiusos Norte (15+ años)</option>
+                <option value="Muro Escalada">Zona Muro de Escalada (Requiere 16+ años)</option>
+                <option value="Zona Picnic">Zona Picnic / Juegos de Mesa (Todo público)</option>
+              </select>
+            </div>
+
+            <div id="participants-container">
+              <!-- Persona 1 por defecto -->
+              <div class="participant-card" data-person="1">
+                <h4>Persona 1 (Responsable)</h4>
+                <div class="participant-fields">
+                  <input type="text" placeholder="Nombre y apellido" required>
+                  <input type="number" class="age-input" placeholder="Edad" min="12" max="99" value="17" onchange="validateGroupAccess()" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions-row">
+              <button type="button" class="btn-outline" onclick="addParticipant()">+ Agregar Persona</button>
+              <button type="submit" class="btn-primary">Confirmar Reserva Grupal</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- INTERFAZ EMERGENTE IA (Segmento 3): Vista previa de Mapa en Reloj Inteligente -->
+        <aside class="card-panel smartwatch-showcase" aria-label="Sincronización IA con Reloj Inteligente">
+          <div class="ai-header">
+            <span class="ai-badge">✨ IA Wearables • Mapa Smartwatch</span>
+            <small>Vista sincronizada</small>
+          </div>
+          <p class="helper-text">La IA adaptó la ruta GPS a una pantalla circular de reloj inteligente para guiarte sin sacar el celular.</p>
+
+          <!-- Simulación visual de Smartwatch -->
+          <div class="smartwatch-frame" id="smartwatch-ui" role="region" aria-label="Pantalla de reloj inteligente">
+            <div class="watch-screen">
+              <span class="watch-time">16:45</span>
+              <div class="watch-radar">
+                <div class="watch-arrow" id="watch-direction">⬆</div>
+                <span class="watch-dist" id="watch-distance">350 m</span>
+              </div>
+              <p class="watch-instruction" id="watch-text">Gira a la derecha en Ciclovía Verde</p>
+            </div>
+          </div>
+
+          <!-- Controles obligatorios IA: Aceptar, Corregir, Rechazar -->
+          <div class="ai-governance-controls center-controls">
+            <button type="button" class="btn-primary btn-sm" onclick="handleWatchAI('aceptar')">✓ Enviar al reloj</button>
+            <button type="button" class="btn-secondary btn-sm" onclick="handleWatchAI('corregir')">✎ Cambiar destino</button>
+            <button type="button" class="btn-outline btn-sm" onclick="handleWatchAI('rechazar')">✕ Desactivar</button>
+          </div>
+        </aside>
+
+      </div>
+
+      <!-- Tarjetas de Lugares con énfasis en botón "Cómo llegar" -->
+      <div class="section-header-inline">
+        <h3>Puntos Cercanos y Rutas de Acceso</h3>
+      </div>
+      <div class="cards-grid">
+        <article class="place-card">
+          <h4>Skatepark Miraflores</h4>
+          <p>Pista de concreto, bowls y zona de descanso con wifi público.</p>
+          <div class="card-actions">
+            <button type="button" class="btn-primary" onclick="mostrarRutaModal('Skatepark Miraflores', '1. Toma la Ciclovía Av. Verde hacia el oeste.\n2. Cruza el puente peatonal.\n3. Tiempo estimado: 4 min en bici / 8 min caminando.')">🧭 Ver Ruta de Cómo Llegar</button>
+          </div>
+        </article>
+        <article class="place-card">
+          <h4>Cancha Multiusos Norte</h4>
+          <p>2 canchas de básquet y fulbito con iluminación LED hasta las 9 PM.</p>
+          <div class="card-actions">
+            <button type="button" class="btn-primary" onclick="mostrarRutaModal('Cancha Multiusos Norte', '1. Avanza 3 cuadras por Av. Los Parques.\n2. Ingresa por el arco norte.\n3. Paradero de bus línea 301 a 50 metros.')">🧭 Ver Ruta de Cómo Llegar</button>
+          </div>
+        </article>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Modal Universal para "Cómo llegar" (Consistencia entre las 3 vistas) -->
+  <div id="route-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-route-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-route-title">Ruta de acceso</h3>
+        <button type="button" class="toast-close" onclick="closeRouteModal()" aria-label="Cerrar ventana">✕</button>
+      </div>
+      <p id="modal-route-body" class="modal-body-text"></p>
+      <div class="modal-footer">
+        <button type="button" class="btn-primary" onclick="closeRouteModal()">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       FOOTER SEMÁNTICO
+       ===================================================================== -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p><strong>Conecta Parques</strong> — Plataforma Comunitaria de Espacios Públicos y Ciclovías.</p>
+      <p class="footer-note">Prototipo diseñado bajo principios de HCI: Consistencia, Visibilidad del Estado y Diseño Inclusivo.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
